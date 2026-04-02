@@ -21,7 +21,6 @@
             background: var(--bg); 
             color: #fff; 
             overflow-x: hidden; 
-            /* مساحة إضافية تحت عشان الـ Nav Bar ما يغطي المنتجات */
             padding-bottom: 120px; 
         }
 
@@ -39,14 +38,14 @@
         .static-info { padding: 20px 15px; }
         .info-label { text-align: center; font-family: 'Oswald'; font-size: 0.9rem; color: var(--primary); margin-bottom: 10px; }
         .info-img-box { width: 100%; border-radius: 12px; border: 1px solid rgba(255, 0, 0, 0.3); overflow: hidden; margin-bottom: 20px; box-shadow: var(--neon); }
-        .info-img-box img { width: 100%; display: block; }
+        .info-img-box img { width: 100%; display: block; cursor: zoom-in; }
 
         .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px; }
         .card { background: rgba(20, 20, 20, 0.7); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.05); overflow: hidden; position: relative; }
 
         .slider-container { width: 100%; aspect-ratio: 3/4; position: relative; overflow: hidden; }
         .slider-track { display: flex; width: 100%; height: 100%; transition: transform 0.4s ease-out; }
-        .slider-track img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; }
+        .slider-track img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; cursor: zoom-in; }
         
         .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: #fff; padding: 8px; cursor: pointer; z-index: 10; font-size: 1rem; display: none; }
         .slider-container:hover .nav-arrow { display: block; }
@@ -73,6 +72,15 @@
         .nav-link i { font-size: 1.2rem; display: block; margin-bottom: 5px; }
         .glow { color: var(--primary); opacity: 1; filter: drop-shadow(0 0 5px var(--primary)); }
 
+        /* --- LIGHTBOX STYLE --- */
+        #lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 5000;
+            display: none; justify-content: center; align-items: center;
+            cursor: zoom-out;
+        }
+        #lightbox img { max-width: 90%; max-height: 80%; border-radius: 10px; box-shadow: 0 0 30px rgba(0,0,0,0.5); }
+
         @media (max-width: 768px) { .nav-arrow { display: none !important; } }
     </style>
 </head>
@@ -80,27 +88,31 @@
 
     <div id="vanta-canvas"></div>
     
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightbox-img" src="">
+    </div>
+
     <div class="cart-icon" onclick="checkout()">
         <i class="fas fa-shopping-bag"></i>
         <span class="cart-count" id="cart-counter">0</span>
     </div>
 
-    <div class="marquee"><div>• NEW DROP 013 • SWIPE TO SEE DETAILS • BLACKOUT STUDIO • LIMITED EDITION •</div></div>
+    <div class="marquee"><div>• NEW DROP  • SWIPE TO SEE DETAILS • SHIPPING ALL OVER EGYPT • LIMITED EDITION •</div></div>
 
     <header><div style="font-family: 'Oswald'; font-size: 1.5rem; color: var(--primary); letter-spacing: 3px;">BLACKOUT</div></header>
 
     <div class="static-info reveal">
         <div class="info-label">RESERVATION GUIDE | تفاصيل الحجز</div>
-        <div class="info-img-box"><img src="https://i.ibb.co/M5kmyLy3/Whats-App-Image-2026-04-02-at-3-03-51-AM.jpg"></div>
+        <div class="info-img-box"><img src="https://i.ibb.co/M5kmyLy3/Whats-App-Image-2026-04-02-at-3-03-51-AM.jpg" onclick="openLightbox(this.src)"></div>
         <div class="info-label">SIZE CHART | جدول المقاسات</div>
-        <div class="info-img-box"><img src="https://i.ibb.co/bMj5Cpm9/Whats-App-Image-2026-04-02-at-3-08-32-AM.jpg"></div>
+        <div class="info-img-box"><img src="https://i.ibb.co/bMj5Cpm9/Whats-App-Image-2026-04-02-at-3-08-32-AM.jpg" onclick="openLightbox(this.src)"></div>
     </div>
 
     <main class="grid" id="main-grid"></main>
 
     <nav class="app-nav">
         <a href="#" class="nav-link glow"><i class="fas fa-home"></i>HOME</a>
-        <a href="https://www.instagram.com/blackout_store12?igsh=MWxkMGlqMGNpa2pydw%3D%3D&utm_source=qr" target="_blank" class="nav-link glow"><i class="fab fa-instagram"></i>INSTAGRAM</a>
+        <a href="https://www.instagram.com/blackout_store12?igsh=MWxkMGlqMGNpa2pydw%3D%3D&utm_source=qr" target="_blank" class="nav-link glow"><i class="fab fa-instagram"></i>INSTA</a>
         <a href="https://www.tiktok.com/@blackout_store1?_r=1&_t=ZS-95CWuiDh3no" target="_blank" class="nav-link glow"><i class="fab fa-tiktok"></i>TIKTOK</a>
         <a href="https://wa.me/201273144003" target="_blank" class="nav-link glow"><i class="fab fa-whatsapp"></i>WHATSAPP</a>
     </nav>
@@ -114,7 +126,7 @@
             { id: 5, name: "RHUDE SHORTS", price: 750, old: 950, images: ["https://i.ibb.co/SDQTvW2t/Whats-App-Image-2026-04-02-at-11-32-34-AM-1.jpg", "https://i.ibb.co/B5zTcq3X/Whats-App-Image-2026-04-02-at-11-32-35-AM.jpg", "https://i.ibb.co/Pvg8rWhm/Whats-App-Image-2026-04-02-at-11-32-36-AM.jpg", "https://i.ibb.co/67KsJRZt/Whats-App-Image-2026-04-02-at-11-32-36-AM-1.jpg"] },
             { id: 6, name: "PREMIUM COTTON PANTS 1", price: 650, old: 850, images: ["https://i.ibb.co/NMkHq5z/Whats-App-Image-2026-04-02-at-11-32-38-AM-1.jpg", "https://i.ibb.co/QFq6htHz/Whats-App-Image-2026-04-02-at-11-32-38-AM.jpg", "https://i.ibb.co/6RfYGjyd/Whats-App-Image-2026-04-02-at-11-32-38-AM-2.jpg"] },
             { id: 7, name: "PREMIUM COTTON PANTS 2", price: 650, old: 850, images: ["https://i.ibb.co/LdbKsGHb/Whats-App-Image-2026-04-02-at-11-32-37-AM-1.jpg", "https://i.ibb.co/7tVnhRDY/Whats-App-Image-2026-04-02-at-11-32-37-AM.jpg", "https://i.ibb.co/cq5Q70P/Whats-App-Image-2026-04-02-at-11-32-38-AM-3.jpg"] },
-            { id: 8, name: "PREMIUM COTTON PANTS 3", price: 650, old: 850, images: ["https://i.ibb.co/3yG1sfrw/Whats-App-Image-2026-04-02-at-11-32-36-AM-3.jpg", "https://i.ibb.co/Q7dYMqkb/Whats-App-Image-2026-04-02-at-11-32-36-AM-2.jpg"] },
+            { id: 8, name: "PREMIUM COTTON PANTS 3", price: 650, old: 850, images: ["https://i.ibb.co/3yG1sfrw/Whats-App-Image-2026-04-02-at-11-32-36-3.jpg", "https://i.ibb.co/Q7dYMqkb/Whats-App-Image-2026-04-02-at-11-32-36-AM-2.jpg"] },
             { id: 9, name: "PREMIUM COTTON PANTS 4", price: 650, old: 850, images: ["https://i.ibb.co/B5S9CrX3/Whats-App-Image-2026-04-02-at-11-32-40-AM.jpg", "https://i.ibb.co/Y76qNPzY/Whats-App-Image-2026-04-02-at-11-32-39-AM.jpg"] },
             { id: 10, name: "PREMIUM COTTON PANTS 5", price: 650, old: 850, images: ["https://i.ibb.co/Q7g342gg/Whats-App-Image-2026-04-02-at-11-32-41-AM.jpg", "https://i.ibb.co/fKMZN0G/Whats-App-Image-2026-04-02-at-11-32-42-AM.jpg"] },
             { id: 11, name: "PINK NIKE TECH FLEECE", price: 1150, old: 1400, images: ["https://i.ibb.co/jvCqhrt8/Whats-App-Image-2026-04-02-at-11-32-43-AM.jpg", "https://i.ibb.co/3Yd7YCDB/Whats-App-Image-2026-04-02-at-11-32-43-AM-1.jpg"] },
@@ -134,7 +146,7 @@
                     <div class="nav-arrow left" onclick="prevSlide(${p.id})">&#10094;</div>
                     <div class="nav-arrow right" onclick="nextSlide(${p.id})">&#10095;</div>
                     <div class="slider-track" id="track-${p.id}">
-                        ${p.images.map(img => `<img src="${img}" loading="lazy">`).join('')}
+                        ${p.images.map(img => `<img src="${img}" loading="lazy" onclick="openLightbox('${img}')">`).join('')}
                     </div>
                     <div class="dots" id="dots-${p.id}">
                         ${p.images.map((_, i) => `<div class="dot ${i===0?'active':''}"></div>`).join('')}
@@ -150,6 +162,12 @@
                 </div>
             </div>`;
         });
+
+        // --- Lightbox Function ---
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
 
         function setS(id, s) {
             szs[id] = s;
@@ -180,8 +198,7 @@
             msg += `\nSubtotal: ${totalItemsPrice} LE`;
             msg += `\nShipping: ${shipping} LE`;
             msg += `\nTotal: ${totalItemsPrice + shipping} LE`;
-            // تمت إضافة الرقم ورسالة العربون هنا
-            msg += `\n\nسأقوم بتحويل العربون (100)  الآن إلى رقم 01147477039 (محفظة) لتأكيد الحجز.`;
+            msg += `\n\nسأقوم بتحويل العربون الآن إلى رقم 01147477039 (محفظة) لتأكيد الحجز.`;
             window.open(`https://wa.me/201273144003?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
@@ -220,6 +237,14 @@
     </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
 
 
 
